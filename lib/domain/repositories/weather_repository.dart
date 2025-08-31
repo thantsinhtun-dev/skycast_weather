@@ -11,4 +11,6 @@ final weatherRepositoryProvider = Provider<WeatherRepository>((ref) {
 abstract class WeatherRepository {
   Future<WeatherEntity> getWeatherByCityName(String cityName);
   Future<List<WeatherEntity>> getForecastWeatherByCityName(String cityName);
+  Future<WeatherEntity> getWeatherByLocation(double lat, double lon);
+  Future<List<WeatherEntity>> getForecastWeatherByLocation(double lat, double lon);
 }

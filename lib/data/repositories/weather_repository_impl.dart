@@ -27,4 +27,24 @@ class WeatherRepositoryImpl implements WeatherRepository {
       throw mapToErrorHandler(e);
     }
   }
+
+  @override
+  Future<List<WeatherEntity>> getForecastWeatherByLocation(double lat, double lon) async {
+    try {
+      final result = await weatherApiService.getForecastWeatherByLocation(lat, lon);
+      return result.list?.map((e) => WeatherMapper().toEntity(e)).toList() ?? [];
+    } catch (e) {
+      throw mapToErrorHandler(e);
+    }
+  }
+
+  @override
+  Future<WeatherEntity> getWeatherByLocation(double lat, double lon) async {
+    try {
+      final result = await weatherApiService.getWeatherByLocation(lat, lon);
+      return WeatherMapper().toEntity(result);
+    } catch (e) {
+      throw mapToErrorHandler(e);
+    }
+  }
 }

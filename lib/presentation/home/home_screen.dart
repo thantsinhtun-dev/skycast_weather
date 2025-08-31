@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:skycast_weather/core/app_colors.dart';
 import 'package:skycast_weather/core/app_fonts.dart';
 import 'package:skycast_weather/domain/entities/city_entity/city_entity.dart';
 
 import '../../routes/app_route.dart';
+import '../../utils/location_service.dart';
 import 'providers/home_provider.dart';
 import 'widgets/hourly_forecast_widget.dart';
 import 'widgets/today_highlight_widget.dart';
@@ -23,8 +25,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      ref.read(homeProvider.notifier).fetchWeatherByCity("Yangon");
+      checkLocationPermission();
     });
+  }
+
+  void checkLocationPermission() async {
+    try {
+      final result = await LocationService().determinePosition();
+      ref
+          .read(homeProvider.notifier)
+          .fetchWeatherByLocation(result.latitude, result.longitude);
+    } catch (e) {
+      Fluttertoast.showToast(msg: e.toString(), toastLength: Toast.LENGTH_LONG);
+      debugPrint(e.toString());
+      ref.read(homeProvider.notifier).fetchWeatherByCity("Yangon");
+    }
   }
 
   @override
@@ -46,7 +61,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             onPressed: () async {
               final result = await context.pushNamed(Routes.citySelection.name);
               if (result != null && result is CityEntity) {
-                ref.read(homeProvider.notifier).fetchWeatherByCity(result.name);
+                ref
+                    .read(homeProvider.notifier)
+                    .fetchWeatherByLocation(result.lat, result.long);
               }
             },
             icon: Icon(Icons.search_rounded, color: context.appColors.primaryColor),

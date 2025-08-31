@@ -97,6 +97,9 @@ class HourlyForecastListTile extends StatelessWidget {
               ApiConst.getIconPath(weather.weatherData.iconCode),
               width: kMargin48,
               height: kMargin48,
+              errorBuilder: (_, __, ___) {
+                return const Icon(Icons.error, size: kMargin48);
+              },
             ),
           ),
           Text(

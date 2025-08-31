@@ -29,4 +29,30 @@ class WeatherApiService extends BaseApiService {
       queryParameters: {'q': cityName, 'appid': ApiConst.apiKey, 'units': 'metric'},
     );
   }
+
+  Future<WeatherResponse> getWeatherByLocation(double lat, double lon) {
+    return postServerCall(
+      WeatherResponse(),
+      ApiConst.getWeatherByCity(),
+      queryParameters: {
+        'lat': lat,
+        'lon': lon,
+        'appid': ApiConst.apiKey,
+        'units': 'metric',
+      },
+    );
+  }
+
+  Future<WeatherForecastResponse> getForecastWeatherByLocation(double lat, double lon) {
+    return postServerCall(
+      WeatherForecastResponse(),
+      ApiConst.getForecastWeatherByCity(),
+      queryParameters: {
+        'lat': lat,
+        'lon': lon,
+        'appid': ApiConst.apiKey,
+        'units': 'metric',
+      },
+    );
+  }
 }
