@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 import 'package:skycast_weather/presentation/home/home_screen.dart';
+import 'package:skycast_weather/presentation/search_city/search_city_screen.dart';
 
 enum Routes { home, citySelection }
 
@@ -18,7 +19,7 @@ final goRouter = GoRouter(
     GoRoute(
       path: '/city-selection',
       name: Routes.citySelection.name,
-      builder: (context, state) => const HomeScreen(),
+      builder: (context, state) => const SearchCityScreen(),
     ),
   ],
 );

@@ -19,7 +19,7 @@ class WeatherForecastResponse extends BaseResponseModel {
   };
 
   @override
-  WeatherForecastResponse fromJson(Map<String, dynamic> json) {
+  WeatherForecastResponse fromJson(dynamic json) {
     return WeatherForecastResponse(
       cod: json["cod"],
       message: json["message"],

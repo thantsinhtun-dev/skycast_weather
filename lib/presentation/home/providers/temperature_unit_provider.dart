@@ -3,7 +3,7 @@ import 'package:skycast_weather/enums/temperature_unit_type.dart';
 
 part 'temperature_unit_provider.g.dart';
 
-@riverpod
+@Riverpod(keepAlive: true)
 class TemperatureUnit extends _$TemperatureUnit {
   @override
   TempUnitType build() {

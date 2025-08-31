@@ -40,6 +40,7 @@ class BaseApiService {
         data: formData ?? body,
         queryParameters: {...?queryParameters},
       );
+
       return obj.fromJson(response.data);
     } on DioException catch (e) {
       rethrow;

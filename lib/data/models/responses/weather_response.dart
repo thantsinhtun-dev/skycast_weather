@@ -55,7 +55,7 @@ class WeatherResponse extends BaseResponseModel {
   };
 
   @override
-  WeatherResponse fromJson(Map<String, dynamic> json) {
+  WeatherResponse fromJson(dynamic json) {
     return WeatherResponse(
       coord: json["coord"] == null ? null : Coord.fromJson(json["coord"]),
       weather: Weather.fromJson(json["weather"][0]),

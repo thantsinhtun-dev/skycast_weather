@@ -35,18 +35,23 @@ class DateTimeUtils {
   }
 
   static String getRelativeDay(String dateString) {
-    final inputDate = DateTime.parse(dateString).toLocal();
     try {
-      final now = DateTime.now().toLocal();
-      final diff = inputDate.difference(now);
+      final inputDate = DateTime.parse(dateString).toLocal();
 
-      if (diff.inDays == 0) {
+      final now = DateTime.now().toLocal();
+      // Normalize to only date part
+      final today = DateTime(now.year, now.month, now.day);
+      final target = DateTime(inputDate.year, inputDate.month, inputDate.day);
+
+      final diff = target.difference(today).inDays;
+
+      if (diff == 0) {
         return "Today";
-      } else if (diff.inDays == 1) {
+      } else if (diff == 1) {
         return "Tomorrow";
       } else {
         final formatter = DateFormat('EEEE');
-        return formatter.format(inputDate);
+        return formatter.format(target);
       }
     } catch (e) {
       return '';
