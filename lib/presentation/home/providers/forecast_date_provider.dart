@@ -17,7 +17,6 @@ abstract class ForecastDateState with _$ForecastDateState {
   const factory ForecastDateState({
     @Default([]) List<ForecastDateEntity> forecastDates,
     @Default(ForecastDateEntity()) ForecastDateEntity selectedForecastDate,
-    @Default([]) List<WeatherEntity> filteredForecastWeathers,
   }) = _ForecastDateState;
 }
 

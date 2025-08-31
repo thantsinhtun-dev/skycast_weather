@@ -11,4 +11,6 @@ class AppImages {
   static const String icArrow = "$imagePath/ic_arrow.png";
   static const String icSwap = "$imagePath/ic_swap.png";
   static const String icCityNotFound = "$imagePath/placeholder_city_not_found.jpg";
+  static const String icWireless = "$imagePath/ic_wireless.png";
+  static const String icErrorState = "$imagePath/ic_error_state.png";
 }

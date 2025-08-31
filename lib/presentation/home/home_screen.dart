@@ -8,6 +8,7 @@ import 'package:skycast_weather/domain/entities/city_entity/city_entity.dart';
 
 import '../../routes/app_route.dart';
 import '../../utils/location_service.dart';
+import '../shared/widgets/error_state_widget.dart';
 import 'providers/home_provider.dart';
 import 'widgets/hourly_forecast_widget.dart';
 import 'widgets/today_highlight_widget.dart';
@@ -70,19 +71,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ],
       ),
-      body: homeState.isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : const SafeArea(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    WeatherForecastWidget(),
-                    HourlyForecastWidget(),
-                    TodayHighlightWidget(),
-                  ],
-                ),
-              ),
+      body: switch (homeState.status) {
+        HomeStatus.initial => const SizedBox.shrink(),
+        HomeStatus.loading => const Center(child: CircularProgressIndicator()),
+        HomeStatus.loaded => const SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                WeatherForecastWidget(),
+                HourlyForecastWidget(),
+                TodayHighlightWidget(),
+              ],
             ),
+          ),
+        ),
+        HomeStatus.error => ErrorStateWidget(
+          homeState.errorMessage,
+          onTryAgain: () {
+            checkLocationPermission();
+          },
+        ),
+      },
     );
   }
 }
