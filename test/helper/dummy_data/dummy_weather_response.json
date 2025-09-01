@@ -1,0 +1,44 @@
+{
+  "coord": {
+    "lon": 96.1561,
+    "lat": 16.8053
+  },
+  "weather": [
+    {
+      "id": 804,
+      "main": "Clouds",
+      "description": "overcast clouds",
+      "icon": "04d"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 303.78,
+    "feels_like": 310.78,
+    "temp_min": 303.78,
+    "temp_max": 303.78,
+    "pressure": 1006,
+    "humidity": 90,
+    "sea_level": 1006,
+    "grnd_level": 1004
+  },
+  "visibility": 7693,
+  "wind": {
+    "speed": 2.93,
+    "deg": 179,
+    "gust": 3.81
+  },
+  "clouds": {
+    "all": 99
+  },
+  "dt": 1756704383,
+  "sys": {
+    "country": "MM",
+    "sunrise": 1756682523,
+    "sunset": 1756727358
+  },
+  "timezone": 23400,
+  "id": 1298824,
+  "name": "Yangon",
+  "cod": 200
+}

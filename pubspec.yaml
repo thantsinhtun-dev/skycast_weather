@@ -31,6 +31,7 @@ dev_dependencies:
   riverpod_generator: ^2.6.5
   freezed: ^3.0.6
   build_runner:
+  mockito: ^5.0.0
 
 flutter:
 

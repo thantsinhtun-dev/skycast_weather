@@ -42,7 +42,7 @@ class Home extends _$Home {
     return const HomeState();
   }
 
-  void fetchWeatherByLocation(double lat, double lon) async {
+  Future<void> fetchWeatherByLocation(double lat, double lon) async {
     state = state.copyWith(status: HomeStatus.loading);
     try {
       final results = await Future.wait([
@@ -57,11 +57,11 @@ class Home extends _$Home {
         status: HomeStatus.loaded,
       );
     } on ErrorHandler catch (e) {
-      state = state.copyWith(errorMessage: e.toString(), status: HomeStatus.error);
+      state = state.copyWith(errorMessage: e.getErrorMessage(), status: HomeStatus.error);
     }
   }
 
-  void fetchWeatherByCity(String cityName) async {
+  Future<void> fetchWeatherByCity(String cityName) async {
     state = state.copyWith(status: HomeStatus.loading);
     try {
       final results = await Future.wait([
@@ -77,7 +77,7 @@ class Home extends _$Home {
         status: HomeStatus.loaded,
       );
     } on ErrorHandler catch (e) {
-      state = state.copyWith(errorMessage: e.toString(), status: HomeStatus.error);
+      state = state.copyWith(errorMessage: e.getErrorMessage(), status: HomeStatus.error);
     }
   }
 }

@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:dio/io.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:skycast_weather/data/datasources/dio/token_interceptor.dart';
@@ -20,22 +19,22 @@ class DioProvider {
   Dio init() {
     if (kDebugMode) {
       // for proxy man log
-      dio.httpClientAdapter = IOHttpClientAdapter(
-        createHttpClient: () {
-          // Don't trust any certificate just because their root cert is trusted.
-          final HttpClient client = HttpClient(
-            context: SecurityContext(withTrustedRoots: true),
-          );
-          // You can test the intermediate / root cert here. We just ignore it.
-          client.findProxy = (url) {
-            return 'PROXY $proxy';
-          };
-          client.badCertificateCallback =
-              ((X509Certificate cert, String host, int port) => true);
-
-          return client;
-        },
-      );
+      // dio.httpClientAdapter = IOHttpClientAdapter(
+      //   createHttpClient: () {
+      //     // Don't trust any certificate just because their root cert is trusted.
+      //     final HttpClient client = HttpClient(
+      //       context: SecurityContext(withTrustedRoots: true),
+      //     );
+      //     // You can test the intermediate / root cert here. We just ignore it.
+      //     client.findProxy = (url) {
+      //       return 'PROXY $proxy';
+      //     };
+      //     client.badCertificateCallback =
+      //         ((X509Certificate cert, String host, int port) => true);
+      //
+      //     return client;
+      //   },
+      // );
     }
 
     dio.options = BaseOptions(

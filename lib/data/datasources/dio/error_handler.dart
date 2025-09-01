@@ -7,7 +7,7 @@ ErrorHandler mapToErrorHandler(dynamic e) {
   } else if (e is ErrorHandler) {
     return e;
   } else {
-    return ErrorHandler.otherException(e.toString());
+    return ErrorHandler.otherException("Something went wrong");
   }
 }
 
