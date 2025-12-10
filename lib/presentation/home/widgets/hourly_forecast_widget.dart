@@ -38,7 +38,7 @@ class HourlyForecastWidget extends ConsumerWidget {
                       .onChangeSelectedDate(foreCastDate);
                 },
                 child: Padding(
-                  padding: const EdgeInsets.only(right: kMargin4),
+                  padding: const EdgeInsets.only(right: kMargin8),
                   child: Text(
                     DateTimeUtils.getRelativeDay(foreCastDate.dateDesc),
                     style: context.appFonts.customFont(

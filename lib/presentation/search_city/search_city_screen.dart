@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -17,6 +19,7 @@ class SearchCityScreen extends ConsumerStatefulWidget {
 
 class _SearchCityScreenState extends ConsumerState<SearchCityScreen> {
   final TextEditingController _searchController = TextEditingController();
+  Timer? _debounce;
 
   @override
   void initState() {
@@ -24,6 +27,13 @@ class _SearchCityScreenState extends ConsumerState<SearchCityScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _searchController.text = ref.read(locationProvider).query;
     });
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _searchController.dispose();
+    super.dispose();
   }
 
   void _onsSearchCity() {
@@ -34,6 +44,14 @@ class _SearchCityScreenState extends ConsumerState<SearchCityScreen> {
     ref.read(locationProvider.notifier).fetchCityListByName(_searchController.text);
   }
 
+  void _onQueryChanged(String query) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      if (query.isEmpty) return;
+      ref.read(locationProvider.notifier).fetchCityListByName(query);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final locationState = ref.watch(locationProvider);
@@ -42,6 +60,9 @@ class _SearchCityScreenState extends ConsumerState<SearchCityScreen> {
         searchController: _searchController,
         onSearch: () {
           _onsSearchCity();
+        },
+        onChange: (query) {
+          _onQueryChanged(query);
         },
       ),
       body: switch (locationState.status) {

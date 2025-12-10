@@ -15,7 +15,11 @@ void main() {
   });
 
   const testCity = 'Yangon';
-  final testWeather = WeatherEntity();
+  final testWeather = const WeatherEntity(
+    humidity: "90",
+    temperature: 30.0,
+    cityName: 'Yangon',
+  );
 
   test('should get weather data for the city from repository', () async {
     // arrange
@@ -26,6 +30,7 @@ void main() {
     // act
     final result = await useCase.execute(testCity);
 
+    print("result $result");
     // assert
     expect(result, testWeather);
     verify(mockRepository.getWeatherByCityName(testCity));

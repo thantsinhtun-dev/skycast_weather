@@ -7,10 +7,12 @@ class SearchBarWidget extends StatelessWidget implements PreferredSizeWidget {
     super.key,
     required this.searchController,
     required this.onSearch,
+    required this.onChange,
   });
 
   final TextEditingController searchController;
   final Function() onSearch;
+  final Function(String) onChange;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +39,9 @@ class SearchBarWidget extends StatelessWidget implements PreferredSizeWidget {
                 },
                 onSubmitted: (_) {
                   onSearch();
+                },
+                onChanged: (str) {
+                  onChange(str);
                 },
                 decoration: const InputDecoration(
                   hintText: 'Search city',
